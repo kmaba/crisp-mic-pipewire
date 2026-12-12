@@ -1,0 +1,78 @@
+#!/bin/sh
+# Select the mode for the shared analog jack.
+# The jack cannot identify a Pebbles cable from JBL headphones, so this is
+# intentionally a manual choice. Defaults change only; existing streams keep
+# their current routes so an active call or capture is not interrupted.
+
+set -eu
+
+PEBBLE_SINK='pebble_out'
+JACK_SINK='alsa_output.pci-0000_06_00.6.analog-stereo'
+CRISP_SOURCE='mic_crisp'
+RAW_SOURCE='alsa_input.pci-0000_06_00.6.analog-stereo'
+
+usage() {
+    printf '%s\n' \
+        'Usage: crisp-wired-audio {pebbles|headphones|status}' \
+        '  pebbles    use Pebbles playback and Crisp Mic' \
+        '  headphones use JBL playback and the raw laptop mic' \
+        '  status     show the current defaults'
+}
+
+require_node() {
+    kind=$1
+    wanted=$2
+    pactl list short "$kind" | awk -v wanted="$wanted" '$2 == wanted { found = 1 } END { exit(found ? 0 : 1) }' || {
+        printf 'Audio %s is unavailable: %s\n' "$kind" "$wanted" >&2
+        exit 1
+    }
+}
+
+set_defaults() {
+    sink=$1
+    source=$2
+    require_node sinks "$sink"
+    require_node sources "$source"
+    pactl set-default-sink "$sink"
+    pactl set-default-source "$source"
+}
+
+show_status() {
+    sink=$(pactl get-default-sink)
+    source=$(pactl get-default-source)
+    case "$sink:$source" in
+        "$PEBBLE_SINK:$CRISP_SOURCE")
+            printf 'Pebbles mode: sink=%s source=%s\n' "$sink" "$source"
+            ;;
+        "$JACK_SINK:$RAW_SOURCE")
+            printf 'JBL headphones mode: sink=%s source=%s\n' "$sink" "$source"
+            ;;
+        *)
+            printf 'Custom defaults: sink=%s source=%s\n' "$sink" "$source"
+            ;;
+    esac
+}
+
+mode=${1:-status}
+case "$mode" in
+    pebbles|pebble|speakers)
+        set_defaults "$PEBBLE_SINK" "$CRISP_SOURCE"
+        notify-send 'Crisp audio' 'Pebbles mode: Crisp Mic with echo cancellation' >/dev/null 2>&1 || :
+        show_status
+        ;;
+    headphones|headphone|jbl)
+        set_defaults "$JACK_SINK" "$RAW_SOURCE"
+        notify-send 'Crisp audio' 'JBL headphones mode: raw laptop mic' >/dev/null 2>&1 || :
+        show_status
+        ;;
+    status)
+        show_status
+        ;;
+    -h|--help)
+        usage
+        ;;
+    *)
+        usage >&2
+        exit 2
+        ;;
+esac

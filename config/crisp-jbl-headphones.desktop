@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=JBL Headphones (wired)
+Comment=Use the wired JBL headphones and the natural laptop mic
+Exec=/home/kmaba/.local/bin/crisp-wired-audio headphones
+Icon=audio-headphones
+Terminal=false
+Categories=AudioVideo;Audio;

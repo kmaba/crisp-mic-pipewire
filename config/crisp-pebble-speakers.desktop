@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pebble Speakers (Crisp Mic)
+Comment=Use the Pebbles and echo-cancelled Crisp Mic
+Exec=/home/kmaba/.local/bin/crisp-wired-audio pebbles
+Icon=audio-speakers
+Terminal=false
+Categories=AudioVideo;Audio;
