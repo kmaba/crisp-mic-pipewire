@@ -1,11 +1,11 @@
 [Unit]
-Description=Maintain Crisp Mic gain at +2.5 dB
+Description=Maintain Crisp Mic gain at +1.7 dB
 After=pipewire-pulse.service wireplumber.service
 Wants=pipewire-pulse.service
 
 [Service]
 Type=simple
-ExecStart=/bin/sh -c 'while true; do /usr/bin/pactl set-source-volume mic_crisp 2.5dB 2>/dev/null; sleep 30; done'
+ExecStart=/bin/sh -c 'while true; do /usr/bin/pactl set-source-volume mic_crisp 1.7dB 2>/dev/null; sleep 30; done'
 Restart=always
 RestartSec=3
 

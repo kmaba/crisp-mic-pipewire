@@ -13,7 +13,7 @@ Apps -> Pebbles (microphone-echo-cancelling) -> analog jack
 
 `Crisp Mic` is one mono virtual microphone. It keeps noise suppression on,
 with gain control and transient suppression disabled. Its persistent output
-gain is +2.5 dB. The Pebbles virtual sink provides the speaker reference used
+gain is +1.7 dB. The Pebbles virtual sink provides the speaker reference used
 for echo cancellation, while the physical output volume remains under the
 user's control.
 
@@ -83,7 +83,7 @@ longer part of the live setup or this repository.
 ## Repository contents
 
 - `config/90-crisp-mic.conf` — stock mono WebRTC graph
-- `config/crisp-volume.service` — maintains the +2.5 dB virtual mic gain
+- `config/crisp-volume.service` — maintains the +1.7 dB virtual mic gain
 - `config/wireplumber/80-mic-volume.conf` — persists the same gain
 - `scripts/crisp-wired-audio` — manual shared-jack mode selector
 - `config/crisp-*.desktop` — desktop launchers for the two modes
